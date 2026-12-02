@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Меню на неделю</title>
+<meta name="theme-color" content="#A94D70">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./styles.css"><script defer src="./catalog-core.js"></script><script defer src="./catalog-world.js"></script><script defer src="./catalog-planning.js"></script><script defer src="./app.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a>
+<header><div class="bar"><button class="brand" data-page="home"><span aria-hidden="true">✿</span> Меню на неделю</button><label class="theme">Оформление <select id="theme"><option value="rose">Розовый кварц</option><option value="green">Эвкалипт</option></select></label></div></header>
+<nav aria-label="Основные разделы"><div class="navinner"><button data-page="home">Главная</button><button data-page="menu">Моё меню</button><button data-page="shop">Покупки</button><button data-page="recipes">Рецепты</button><button data-page="catalog">Каталог</button></div></nav>
+<aside id="warning" role="alert" hidden></aside><main id="main" tabindex="-1"></main>
+<footer><details><summary>Мои данные</summary><p>Ответы, заметки и покупки хранятся в этом браузере. Очистка данных браузера может удалить записи.</p><div class="actions"><button id="export">Экспорт данных JSON</button><button id="erase">Удалить мои данные</button></div></details><p>Для планирования семейного питания. По индивидуальным вопросам питания обращайтесь к диетологу.</p></footer>
+<dialog id="dialog"><div id="inside"></div><button id="close">Закрыть</button></dialog><noscript>Включите JavaScript, чтобы составить меню.</noscript><script>
+if (window.isSecureContext && location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+      .catch(error => console.warn('Офлайн-кэш не удалось настроить.', error));
+  });
+}
+</script>
+</body></html>
