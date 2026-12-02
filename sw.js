@@ -1,7 +1,7 @@
 'use strict';
 
 // Увеличивайте версию при каждой публикации с изменёнными файлами приложения.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'menu-na-nedelyu:' + scope.href + ':';
 const cacheName = cachePrefix + VERSION;

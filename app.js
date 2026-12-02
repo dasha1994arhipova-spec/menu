@@ -401,11 +401,15 @@ function render(){
  main.querySelectorAll('[data-mixed]').forEach(el=>el.indeterminate=true)
 }
 function modal(title,body){document.querySelector('#inside').innerHTML='<h2 id="modalTitle">'+title+'</h2>'+body;dialog.setAttribute('aria-labelledby','modalTitle');if(!dialog.open)dialog.showModal()}
+function readQuizNumber(input){
+ state.draft.profile[input.dataset.field]=input.validity.badInput?NaN:Number(input.value);
+}
+
 document.addEventListener('input',e=>{
  if(e.target.id==='catalog-search'){catalogShown=30;renderCatalogList()}
  if(['replace-search','replace-price'].includes(e.target.id))renderReplacementList();
  if(e.target.type==='number'&&e.target.dataset.field){
-   state.draft.profile[e.target.dataset.field]=Number(e.target.value);
+   readQuizNumber(e.target);
    save();
  }
  if(e.target.id==='quiz-note'){state.draft.profile.notes[state.draft.step]=e.target.value;save()}
@@ -424,7 +428,8 @@ document.addEventListener('change',e=>{
    const field=el.dataset.field,p=state.draft.profile;
    if(el.hasAttribute('data-list')){
      p[field]=[...main.querySelectorAll('[data-field="'+field+'"]:checked')].map(input=>input.value);
-   }else if(['weekday','weekend'].includes(field)){p[field]=Number(el.value)}
+   }else if(el.type==='number'){readQuizNumber(el)}
+   else if(['weekday','weekend'].includes(field)){p[field]=Number(el.value)}
    else if(field==='unlimited'){p[field]=el.value==='true'}
    else {p[field]=el.value}
    if(field==='allergy'){render();main.querySelector('[data-field="allergy"]').focus()}
@@ -458,7 +463,10 @@ document.addEventListener('click',e=>{
  case 'quiz':go('quiz');break;
  case 'back':if(!state.draft.step){go('home');break}state.draft.step--;save();go('quiz');break;
  case 'next':{
-   const draft=state.draft,error=validateStep(draft.step,draft.profile);
+   const draft=state.draft;
+   // Read the displayed values before validation, even if a field is still focused.
+   main.querySelectorAll('input[type="number"][data-field]').forEach(readQuizNumber);
+   const error=validateStep(draft.step,draft.profile);
    if(error){document.querySelector('#quiz-error').textContent=error;break}
    save();
    if(draft.step===6){reviewQuiz();break}
